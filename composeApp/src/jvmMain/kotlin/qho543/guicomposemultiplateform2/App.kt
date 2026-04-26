@@ -33,7 +33,8 @@ fun ShoppingList() {
 
         Button(onClick = {
             listState.value = emptyList()
-        }) {
+        }
+        ) {
             Text("Clear")
         }
 
