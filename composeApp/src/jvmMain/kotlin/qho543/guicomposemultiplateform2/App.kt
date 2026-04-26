@@ -6,9 +6,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 
 @Composable
 fun DropdownList(
@@ -18,19 +16,15 @@ fun DropdownList(
     val dropDownVisible = remember { mutableStateOf(false) }
 
     Column {
-        Button(
-            onClick = {
-                dropDownVisible.value = !dropDownVisible.value
-            }
-        ) {
+        Button(onClick = {
+            dropDownVisible.value = !dropDownVisible.value
+        }) {
             Text("Please select...")
         }
 
         DropdownMenu(
             expanded = dropDownVisible.value,
-            onDismissRequest = {
-                dropDownVisible.value = false
-            }
+            onDismissRequest = { dropDownVisible.value = false }
         ) {
             items.forEach { item ->
                 DropdownMenuItem(
@@ -47,13 +41,20 @@ fun DropdownList(
 
 @Composable
 fun App() {
+    val selectedItem = remember { mutableStateOf("Nothing selected") }
+
     MaterialTheme {
-        DropdownList(
-            items = listOf("Regular User", "Admin"),
-            onItemSelected = {
-                println("Selected: $it")
-            }
-        )
+        Column {
+
+            DropdownList(
+                items = listOf("Regular User", "Admin"),
+                onItemSelected = {
+                    selectedItem.value = it   // ✅ store selection
+                }
+            )
+
+            Text("Selected: ${selectedItem.value}")  // ✅ display on screen
+        }
     }
 }
 
