@@ -1,9 +1,6 @@
 package qho543.guicomposemultiplateform2
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -12,57 +9,92 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+
+// Data class
+data class Song(val title: String, val artist: String)
 
 @Composable
-fun StudentsList() {
-    val stateList = remember { mutableStateListOf<String>() }
-    val currentItem = remember { mutableStateOf("") }
+fun AddSong(onSongAdded: (Song) -> Unit) {
+    val curTitle = remember { mutableStateOf("") }
+    val curArtist = remember { mutableStateOf("") }
 
     Column {
-
         OutlinedTextField(
-            value = currentItem.value,
+            value = curTitle.value,
             singleLine = true,
-            onValueChange = { currentItem.value = it },
-            label = { Text("Enter Student Name") }
+            onValueChange = { curTitle.value = it },
+            label = { Text("Title") }
         )
 
-        Button(
-            onClick = {
-                if (currentItem.value.isNotBlank()) {
-                    stateList.add(currentItem.value)
-                    currentItem.value = ""
-                }
-            }
-        ) {
-            Text("Add Student")
-        }
+        OutlinedTextField(
+            value = curArtist.value,
+            singleLine = true,
+            onValueChange = { curArtist.value = it },
+            label = { Text("Artist") }
+        )
 
-        Button(
-            onClick = {
-                stateList.clear()
+        Button(onClick = {
+            if (curTitle.value.isNotBlank() && curArtist.value.isNotBlank()) {
+                val song = Song(curTitle.value, curArtist.value)
+                onSongAdded(song)
+                curTitle.value = ""
+                curArtist.value = ""
             }
-        ) {
-            Text("Clear")
+        }) {
+            Text("Add Song")
         }
+    }
+}
 
-        // LazyColumn limited to ~5 lines
-        LazyColumn(
-            modifier = Modifier.height(150.dp)
-        ) {
-            items(stateList) { item ->
-                Text(item)
-            }
+@Composable
+fun SearchForSong(onArtistEntered: (String) -> Unit) {
+    val curArtist = remember { mutableStateOf("") }
+
+    Column {
+        OutlinedTextField(
+            value = curArtist.value,
+            singleLine = true,
+            onValueChange = { curArtist.value = it },
+            label = { Text("Search by Artist") }
+        )
+
+        Button(onClick = {
+            onArtistEntered(curArtist.value)
+        }) {
+            Text("Search")
+        }
+    }
+}
+
+@Composable
+fun DisplaySongs(songs: List<Song>) {
+    Column {
+        songs.forEach {
+            Text("${it.title} - ${it.artist}")
         }
     }
 }
 
 @Composable
 fun App() {
+    val songs = remember { mutableStateListOf<Song>() }
+
     MaterialTheme {
-        StudentsList()
+        Column {
+            AddSong(onSongAdded = {
+                songs.add(it)
+            })
+
+            SearchForSong(onArtistEntered = { artist ->
+                val foundSongs = songs.filter { song ->
+                    song.artist == artist
+                }
+                songs.clear()
+                songs.addAll(foundSongs)
+            })
+
+            DisplaySongs(songs.toList())
+        }
     }
 }
 
