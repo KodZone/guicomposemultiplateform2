@@ -22,7 +22,7 @@ fun ShoppingList() {
             onValueChange = {
                 currentItem.value = it
             },
-            label = { Text("Enter item") }
+            label = { Text("Enter Student Name") },
         )
 
         Button(
@@ -33,7 +33,7 @@ fun ShoppingList() {
                 }
             }
         ) {
-            Text("Add Item")
+            Text("Add Student")
         }
 
         Button(
