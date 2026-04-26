@@ -49,11 +49,11 @@ fun App() {
             DropdownList(
                 items = listOf("Regular User", "Admin"),
                 onItemSelected = {
-                    selectedItem.value = it   // ✅ store selection
+                    selectedItem.value = it   // store selection
                 }
             )
 
-            Text("Selected: ${selectedItem.value}")  // ✅ display on screen
+            Text("Selected: ${selectedItem.value}")  // display on screen
         }
     }
 }
