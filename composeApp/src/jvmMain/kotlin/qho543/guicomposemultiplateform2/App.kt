@@ -11,7 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 
 @Composable
-fun ShoppingList() {
+fun StudentsList() {
     val stateList = remember { mutableStateListOf<String>() }
     val currentItem = remember { mutableStateOf("") }
 
@@ -53,7 +53,7 @@ fun ShoppingList() {
 @Composable
 fun App() {
     MaterialTheme {
-        ShoppingList()
+        StudentsList()
     }
 }
 
