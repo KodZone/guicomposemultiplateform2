@@ -1,32 +1,52 @@
 package qho543.guicomposemultiplateform2
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 
 @Composable
-fun GreetingComponent(modifier: Modifier) {
-    Column(modifier) {
-        Text("Hello World!")
-        Text("Welcome to Compose Multiplatform")
+fun ShoppingList() {
+    val listState = remember { mutableStateOf(listOf<String>()) }
+    val currentItem = remember { mutableStateOf("") }
+
+    Column {
+        OutlinedTextField(
+            value = currentItem.value,
+            singleLine = true,
+            onValueChange = { currentItem.value = it },
+            label = { Text("Enter item") }
+        )
+
+        Button(onClick = {
+            if (currentItem.value.isNotBlank()) {
+                listState.value = listState.value + currentItem.value
+                currentItem.value = ""
+            }
+        }) {
+            Text("Add Item")
+        }
+
+        Button(onClick = {
+            listState.value = emptyList()
+        }) {
+            Text("Clear")
+        }
+
+        listState.value.forEach {
+            Text(it)
+        }
     }
 }
 
 @Composable
 fun App() {
     MaterialTheme {
-        GreetingComponent(
-            modifier = Modifier
-                .border(BorderStroke(2.dp, Color.Blue))
-                .padding(16.dp)
-        )
+        ShoppingList()
     }
 }
 

@@ -6,7 +6,7 @@ import androidx.compose.ui.window.application
 fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
-        title = "Content - Border - Badding",
+        title = "Shopping List Example",
     ) {
         App()
     }
