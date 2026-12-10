@@ -16,7 +16,10 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun TwoTextsWithSpacer() {
+    // Column places the first text, the spacer and the second text in vertical order.
     Column {
+        /* Set the first message in red italics using a serif font.
+           sp means scalable pixels, the unit used for text size. */
         Text(
             text = "Hello World!",
             color = Color.Red,
@@ -25,10 +28,13 @@ fun TwoTextsWithSpacer() {
             fontFamily = FontFamily.Serif
         )
 
+        /* Spacer adds empty space between the two text elements.
+           Modifier.height(32.dp) gives the spacer a height of 32 density-independent pixels. */
         Spacer(
             modifier = Modifier.height(32.dp)
         )
 
+        // Use a smaller font size and bold weight for the second message.
         Text(
             text = "Welcome to Compose Multiplatform Development",
             fontWeight = FontWeight.Bold,
@@ -39,6 +45,7 @@ fun TwoTextsWithSpacer() {
 
 @Composable
 fun App() {
+    // MaterialTheme supplies defaults for styling options left unspecified.
     MaterialTheme {
         TwoTextsWithSpacer()
     }
